@@ -1,5 +1,5 @@
 Indicator scripting is just javascript with a sprinkles of aggr specific things in it.<br>
-I will be executed everytime the chart need a refresh, default is 1s, see `refresh rate` in the chart options.<br>
+It will be executed every time the chart needs a refresh, default to 1s defined by the Refresh Rate chart option.<br>
 So the goal when writing those is to go straight to the point, and void loops, conditions as much as possible.<br> 
 
 ## Built in variables
