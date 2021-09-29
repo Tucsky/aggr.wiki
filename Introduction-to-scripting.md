@@ -194,6 +194,9 @@ The value and name of the option will determine the type of input that will appe
 
 ## Variables
 ### Declaring a variable
+Define a variable by writing an **alphanumeric** string (no dash, no underscore) in front of the `=` sign.
+The declaration **will not work** if the variable is wrapped.
+
 ```javascript
 myvar=1
 console.log(myvar) // 1
@@ -227,7 +230,14 @@ The moment you start accessing past value of a variable, it becomes an array wit
 ```javascript
 myvar=$price.close
 console.log(myvar[0], myvar[1], myvar[10])
-console.log(#myvar.length) // 11
+console.log(#myvar.length) // 11 assuming the chart have more than 10 bars in it
+```
+
+You can force a variable to retain a certain number of values by wrapping the length in parenthesis when declaring it
+
+```javascript
+myvar(10)=$price.close
+console.log(avg(#myvar)) // average of last 10 bars
 ```
 
 ### Declaring a temporary variable
@@ -247,7 +257,7 @@ __Even tho you won't need it most of the time__ these states can be mutated from
 // hourly VWAP
 if (time % (60 * 60) === 0) {
   // top of the hour
-  // clear both 'sum' fn states
+  // clear both 'sum' fns states
   // bit hacky but it works 🤡
   fns[0].state.sum=fns[1].state.sum=0
   fns[0].state.count=fns[1].state.count=0
