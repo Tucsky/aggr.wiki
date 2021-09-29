@@ -1,1 +1,5 @@
-Welcome to the aggr wiki!
+Welcome !
+
+What is aggr?
+
+What is it for?
