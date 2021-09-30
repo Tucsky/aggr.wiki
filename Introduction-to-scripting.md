@@ -143,27 +143,6 @@ var color = myvar > 0 ? 'green' : 'red'
 line($price.close, color=color)
 ```
 
-### Horizontal lines
-Accessing the series API let you use the priceLine feature from Lightweight Charts. 
-You can come up with a script showing current support and resistance and use :
-```
-if (certainConditionMatch) {
-  if (buyhere) {
-    // remove previous line
-    series[0].removePriceLine(buyhere)
-  }
-  buyhere = series[0].createpriceline({ 
-    price: 41365, // y
-    index: bar.length, // x
-    title: 'right there'
-  })`
-}
-```
-
-You attach horizontal lines to an existing series. The serie will define which scale the lines will use.
-
-See [price line documentation](https://github.com/tradingview/lightweight-charts/blob/master/docs/series-basics.md#createpriceline) for details about horizontal lines. 
-
 ### Plots ordering
 Within an indicator, the first plotted series is below the last plotted one.<br>
 Accross multiple indicators, the first one to get processed will be in back, last in front.<br>
@@ -183,8 +162,99 @@ line(sma(price.close, 200))
 candlestick(price)
 ```
 
+
+## Access series API
+### Drawing horizontal lines
+Accessing the series API let you use the priceLine feature from Lightweight Charts. 
+You can come up with a script showing current support and resistance and use :
+```
+if (certainConditionMatch) {
+  if (buyhere) {
+    // remove previous line
+    series[0].removePriceLine(buyhere)
+  }
+  buyhere = series[0].createpriceline({ 
+    price: 41365, // y
+    index: bar.length, // x
+    title: 'right there'
+  })`
+}
+```
+
+You attach horizontal lines to an existing series, it will determine which scale the lines will use.
+
+See [price line documentation](https://github.com/tradingview/lightweight-charts/blob/master/docs/series-basics.md#createpriceline) for details about horizontal lines. 
+
+### Adding markers
+When writing a script that give you signals, you may want use markers to print something distinctive at a specific time and price on the chart. <br>
+The marker api works a little different from the priceLines : 
+- Create a persistent variable (array) in your script to store all the markers
+- When a certain condition match, add the marker to the variable
+- **When you added a marker**, call series[* index of the serie*].setMarkers(*your variable*) to update the chart with the new marker
+
+```javascript
+// markers needs a serie to get attached to
+line($price.close, color=transparent)
+
+if (markers === 0) {
+  // first script execution (0 is default values for all persistent variables)
+
+  // create a var to store already drawn markers
+  markers = []
+
+  // contain the last marker that can change as the bar update
+  repaintableMarker = null
+}
+
+if (repaintableMarker && repaintableMarker.time < time) {
+  // bar is +1 since active marker was added, lock it in the array
+  markers.push(repaintableMarker)
+
+  // free up active marker
+  repaintableMarker = null
+}
+
+var newMarker = null
+
+// big money strategy
+var bearSignal = lbuy > ema(vsell, 7) * 0.005
+var bullSignal = lsell > ema(vbuy, 7) * 0.005
+
+if (bearSignal) {
+  // newMarker is a temporary variable (not included in the indicator state)
+  // to avoid it being treated as persistent variable we wrap it inside parenthesis
+  (newMarker) = {
+    time: time,
+    position: 'aboveBar',
+    color: 'red',
+    shape: 'arrowDown'
+  }
+}
+
+if (bullSignal) {
+  (newMarker) = {
+    time: time,
+    position: 'belowBar',
+    color: 'lime',
+    shape: 'arrowUp'
+  }
+}
+
+if (newMarker || (repaintableMarker && !newMarker)) {
+  // override persistent variable repaintable marker
+  repaintableMarker = newMarker
+  
+  if (series[0].setMarkers) {
+    series[0].setMarkers(markers.concat(repaintableMarker))
+  }
+}
+```
+
+See [markers documentation](https://github.com/tradingview/lightweight-charts/blob/master/docs/series-basics.md#setmarkers) for details about markers. 
+
+
 ## Defining custom options
-All occurences of 'options.`youOptionName` from the script is automatically attached to an setting in the indicator window.<br>
+All occurrences of 'options.`youOptionName`' from the script are automatically attached to a setting in the indicator window.<br>
 The value and name of the option will determine the type of input that will appear in the indicator window, according to the following rules :
 - an hex / rgb color as a value will show a color picker
 - if the name start with "show" or "toggle" the option is a checkbox
