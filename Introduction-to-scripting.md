@@ -51,11 +51,11 @@ return the highest value within the last n bars
 * `lowest(value: number, length: number)`: number<br>
 return the lowest value within the last n bars
 
-* `pivot_high(value: number, length: number)`: number | null<br>
+* `pivot_high(value: number, left: number, right: number)`: number | null<br>
 using length as the total range of bars to cover, left and right being equal to length / 2
 search for a value greater n bars on the left and n bars on the right
 
-* `pivot_low(value: number, length: number)`: number | null<br>
+* `pivot_low(value: number, left: number, right: number)`: number | null<br>
 same as pivot_high but instead will search for the low 
 
 * `avg(value: number[])`: number<br>
