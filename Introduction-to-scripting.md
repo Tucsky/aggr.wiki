@@ -22,7 +22,7 @@ So the goal when writing those is to go straight to the point, and void loops, c
   sources: { [name: string]: Bar } // all sources bars (including the hidden ones)
 }
 ```
-`series` internal array containing the [series API](https://github.com/tradingview/lightweight-charts/blob/master/docs/series-basics.md) of the current indicator <br><br>
+`series` internal array containing the [series API](https://tradingview.github.io/lightweight-charts/docs#creating-a-series) of the current indicator <br><br>
 `fns` internal array containing all utility function states<br><br>
 
 ## Built in functions
@@ -105,7 +105,7 @@ Used to plot S/R, pivot points
 
 ### Customization
 
-All plotting functions takes options __arguments__ that you add **after** the ones described above. All series options are documented [here](https://github.com/tradingview/lightweight-charts/tree/master/docs).
+All plotting functions take options __arguments__ that you add **after** the ones described above. All series options are documented [here](https://tradingview.github.io/lightweight-charts/docs/api/interfaces/SeriesOptionsCommon) (and a few sections which follow that).
 
 Simple line coloring and a title
 ```javascript
@@ -182,7 +182,7 @@ if (certainConditionMatch) {
 
 You attach horizontal lines to an existing series, it will determine which scale the lines will use.
 
-See [price line documentation](https://github.com/tradingview/lightweight-charts/blob/master/docs/series-basics.md#createpriceline) for details about horizontal lines. 
+See [price line documentation](https://tradingview.github.io/lightweight-charts/docs/api/interfaces/PriceLineOptions) for details about horizontal lines. 
 
 ### Adding markers
 When writing a script that give you signals, you may want use markers to print something distinctive at a specific time and price on the chart. <br>
@@ -249,7 +249,7 @@ if (newMarker || (repaintableMarker && !newMarker)) {
 }
 ```
 
-See [markers documentation](https://github.com/tradingview/lightweight-charts/blob/master/docs/series-basics.md#setmarkers) for details about markers. 
+See [markers documentation](https://tradingview.github.io/lightweight-charts/docs/api#seriesmarkerposition) for details about markers. 
 
 
 ## Defining custom options
