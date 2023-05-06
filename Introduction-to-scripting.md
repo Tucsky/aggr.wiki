@@ -1,7 +1,7 @@
 
 Indicator scripting involves using JavaScript code with some specialized elements that are specific to `aggr`.\
 The code is executed whenever the chart needs to be refreshed, typically at a default interval of 1 second, which is specified by the Refresh Rate chart option.\
-To create effective indicator scripts, it is important to focus on concise, direct code and to minimize the use of loops and conditional statements wherever possible.\
+To create effective indicator scripts, it is important to focus on concise, direct code and to minimize the use of loops and conditional statements wherever possible.
 
 ## Built in variables
 
