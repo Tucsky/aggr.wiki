@@ -1,8 +1,10 @@
-Indicator scripting is just javascript with a sprinkles of aggr specific things in it.<br>
-It will be executed every time the chart needs a refresh, default to 1s defined by the Refresh Rate chart option.<br>
-So the goal when writing those is to go straight to the point, and void loops, conditions as much as possible.<br> 
+
+Indicator scripting involves using JavaScript code with some specialized elements that are specific to `aggr`.\
+The code is executed whenever the chart needs to be refreshed, typically at a default interval of 1 second, which is specified by the Refresh Rate chart option.\
+To create effective indicator scripts, it is important to focus on concise, direct code and to minimize the use of loops and conditional statements wherever possible.\
 
 ## Built in variables
+
 `vbuy` amount of buys (reported amount of buys at market) <br>
 `vsell` amount of sells (reported amount of sells at market) <br>
 `cbuy` number of market orders executed on buy side <br>
