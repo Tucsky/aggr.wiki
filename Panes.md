@@ -37,3 +37,5 @@ Other values:
 Sort animation: Default: Enabled (consumes more CPU)
 
 ### Period
+
+(in progress)
