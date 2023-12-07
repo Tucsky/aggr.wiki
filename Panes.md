@@ -1,8 +1,8 @@
 # 1.  Watchlist (Prices)
 
-<img src="https://github.com/Tucsky/aggr/assets/20586054/b4113a5d-a572-48d0-9c95-4f45e969a6f1" alt="Agg.Trade WatchList" width="720" />
-
 Effortlessly monitor and compare your favorite pairs with our intuitive watchlist.
+
+<img src="https://github.com/Tucsky/aggr/assets/20586054/b4113a5d-a572-48d0-9c95-4f45e969a6f1" alt="Agg.Trade WatchList" width="540" />
 
 Simply drag and drop any pair onto a chart to instantly load it.
 
